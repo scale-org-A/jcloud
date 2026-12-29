@@ -1,0 +1,33 @@
+server:
+  port: 8094
+
+spring:
+  application:
+    name: @artifactId@
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_HOST}:8848
+      config:
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+      username: nacos
+      password: nacos
+  config:
+    import:
+#      - nacos:application-@profiles.active@.yml
+      - nacos:${spring.application.name}.yml
+#  servlet:
+#    multipart:
+#      max-file-size: 10MB
+  # 配置文件上传大小限制
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+jwk:
+  oss:
+    address: http://127.0.0.1:9000
+    access-key: 5KEIqaN5OUMIs2YGKVb8
+    secret-key: 69zbH4UMAgklddza6b56Q6iGV3MKKRQtcPm3XHXb
+    bucket: ${spring.application.name}
+    enabled: true
